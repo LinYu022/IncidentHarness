@@ -1,0 +1,22 @@
+[project]
+name = "incident-harness"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "docker>=7.2.0",
+    "openai>=1.68,<3",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.8,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "httpx>=0.27"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

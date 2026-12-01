@@ -1,0 +1,15 @@
+.env
+.env.*
+.venv/
+.uv-cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.sqlite*
+tests/
+docs/
+eval/
+splits/
+PROGRESS.md
+dist/
+build/

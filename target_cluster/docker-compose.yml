@@ -1,0 +1,30 @@
+x-service: &service
+  image: incident-harness-target:chunk5
+  read_only: true
+  mem_limit: 60m
+  memswap_limit: 60m
+  cpus: 0.5
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  ports: ["127.0.0.1::8000"]
+  networks: [cluster]
+
+services:
+  inventory:
+    <<: *service
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${HARNESS_BASE_IMAGE:-python:3.12-slim}
+    environment: {SERVICE: inventory}
+  order:
+    <<: *service
+    environment: {SERVICE: order, DEPENDENCY: inventory}
+    depends_on: [inventory]
+  gateway:
+    <<: *service
+    environment: {SERVICE: gateway, DEPENDENCY: order}
+    depends_on: [order]
+
+networks:
+  cluster: {}
